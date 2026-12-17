@@ -1,0 +1,17 @@
+{
+  "productName": "FixMyTech AI",
+  "version": "0.1.0",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "src/out"
+  },
+  "plugins": {},
+  "allowlist": {
+    "shell": {
+      "all": false,
+      "open": true,
+      "find": true
+    }
+  }
+}

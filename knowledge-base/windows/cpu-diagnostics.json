@@ -1,0 +1,56 @@
+{
+  "description": "CPU diagnostics knowledge base entry",
+  "common_issues": [
+    {
+      "symptom": "High CPU utilization",
+      "possible_causes": [
+        "Background processes consuming excessive CPU",
+        "Malware or virus activity",
+        "Outdated or faulty drivers",
+        "Overheating triggering thermal throttling",
+        "Memory pressure causing CPU wait",
+        "System update processes"
+      ],
+      "diagnostic_checks": [
+        "Check CPU utilization per process",
+        "Review Windows Task Manager",
+        "Check Windows event log for CPU-related errors",
+        "Monitor CPU temperature if available",
+        "Identify processes with sustained high usage"
+      ],
+      "repair_actions": [
+        {
+          "action_type": "restart_service",
+          "description": "Restart problematic system services",
+          "risk_level": "low",
+          "requires_approval": true
+        },
+        {
+          "action_type": "flush_dns_cache",
+          "description": "Clear DNS resolver cache",
+          "risk_level": "low",
+          "requires_approval": false
+        }
+      ]
+    },
+    {
+      "symptom": "System freezing or lag",
+      "possible_causes": [
+        "Insufficient RAM causing swap",
+        "Disk I/O bottlenecks",
+        "Faulty device drivers",
+        "Malware activity",
+        "Overloaded CPU"
+      ],
+      "diagnostic_checks": [
+        "Check memory utilization",
+        "Monitor disk read/write speeds",
+        "Review recently installed drivers",
+        "Scan for malware",
+        "Check CPU utilization trends"
+      ]
+    }
+  ],
+  "last_updated": "2024-01-01",
+  "version": "1.0"
+}

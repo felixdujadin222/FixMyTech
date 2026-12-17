@@ -1,0 +1,63 @@
+{
+  "description": "Network diagnostics knowledge base entry",
+  "common_issues": [
+    {
+      "symptom": "DNS resolution failure",
+      "possible_causes": [
+        "DNS cache corruption",
+        "Incorrect DNS server configuration",
+        "Network adapter issues",
+        "ISP DNS problems",
+        "Firewall blocking DNS"
+      ],
+      "diagnostic_checks": [
+        "Flush DNS resolver cache",
+        "Test DNS resolution with nslookup or dig",
+        "Verify network adapter status",
+        "Check IP configuration (ipconfig /all)",
+        "Test connectivity with ping/traceroute"
+      ],
+      "repair_actions": [
+        {
+          "action_type": "flush_dns_cache",
+          "description": "Clear the DNS resolver cache",
+          "risk_level": "low",
+          "requires_approval": false
+        }
+      ]
+    },
+    {
+      "symptom": "No internet connectivity",
+      "possible_causes": [
+        "Network adapter disabled",
+        "Incorrect IP configuration",
+        "DNS server issues",
+        "Router/modem problems",
+        "ISP outage"
+      ],
+      "diagnostic_checks": [
+        "Check network adapter status",
+        "Verify IP configuration",
+        "Test connectivity to gateway",
+        "Ping external hosts",
+        "Restart network equipment"
+      ],
+      "repair_actions": [
+        {
+          "action_type": "restart_service",
+          "description": "Restart network-related services",
+          "risk_level": "low",
+          "requires_approval": true
+        },
+        {
+          "action_type": "flush_dns_cache",
+          "description": "Clear DNS resolver cache",
+          "risk_level": "low",
+          "requires_approval": false
+        }
+      ]
+    }
+  ],
+  "last_updated": "2024-01-01",
+  "version": "1.0"
+}

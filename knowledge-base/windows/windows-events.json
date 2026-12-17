@@ -1,0 +1,48 @@
+{
+  "description": "Windows event log diagnostics knowledge base entry",
+  "common_issues": [
+    {
+      "symptom": "Repeated system errors in event log",
+      "possible_causes": [
+        "Failing system services",
+        "Driver conflicts",
+        "Disk errors",
+        "Memory problems",
+        "Malware activity"
+      ],
+      "diagnostic_checks": [
+        "Query Windows Application log for recent errors",
+        "Query Windows System log for critical events",
+        "Check for repeated error events from same source",
+        "Review event IDs and their meanings",
+        "Check for warning events preceding critical errors"
+      ],
+      "repair_actions": [
+        {
+          "action_type": "run_health_check",
+          "description": "Run basic system health checks",
+          "risk_level": "low",
+          "requires_approval": false
+        }
+      ]
+    },
+    {
+      "symptom": "Application crashes",
+      "possible_causes": [
+        "Faulty application code",
+        "Incompatible DLLs",
+        "Insufficient permissions",
+        "Memory corruption",
+        "Driver issues"
+      ],
+      "diagnostic_checks": [
+        "Filter Application log for crash events (BEX, APPCRASH)",
+        "Check event source and application name",
+        "Review problem events chronologically",
+        "Check for Windows updates that may fix known issues"
+      ]
+    }
+  ],
+  "last_updated": "2024-01-01",
+  "version": "1.0"
+}
