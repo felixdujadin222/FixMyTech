@@ -27,6 +27,23 @@ export interface AuthTokens {
   expires_at: string;
 }
 
+export interface AuthResponse {
+  user: User;
+  access_token: string;
+  refresh_token: string;
+}
+
+export interface RefreshTokenRequest {
+  refresh_token: string;
+}
+
+export interface DevicePairingPayload {
+  user_id: string;
+  device_name: string;
+  public_key: string;
+  hwid: string;
+}
+
 // ============================================================
 // Devices
 // ============================================================

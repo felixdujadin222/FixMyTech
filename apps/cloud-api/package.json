@@ -3,19 +3,29 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npx fastify-dev",
-    "build": "npx fastify-build",
-    "start": "node build/index.js"
+    "dev": "tsc -w",
+    "build": "tsc",
+    "start": "node build/index.js",
+    "test": "node --experimental-specifier-resolution=node --loader ts-node/esm tests/integration/auth_pairing_test.ts"
   },
   "dependencies": {
+    "@fastify/cors": "^8.3.0",
+    "@fastify/helmet": "^11.1.1",
+    "@fixmytech/shared-types": "file:../../packages/shared-types",
+    "@types/pg": "^8.23.1",
+    "ajv": "^8.16.0",
+    "ajv-formats": "^3.0.1",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.5",
     "fastify": "^4.28.0",
     "fastify-type-provider-zod": "^3.0.0",
-    "pg": "^8.11.0",
-    "dotenv": "^16.4.5",
-    "ajv": "^8.16.0",
-    "ajv-formats": "^3.0.1"
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.11.0"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "ts-node": "^10.9.2",
     "typescript": "^5.5.3"
   }
 }
