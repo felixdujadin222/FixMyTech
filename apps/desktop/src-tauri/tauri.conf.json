@@ -6,12 +6,23 @@
     "beforeBuildCommand": "npm run build",
     "frontendDist": "src/out"
   },
-  "plugins": {},
+  "plugins": {
+    "shell": {
+      "sidecar": true
+    }
+  },
   "allowlist": {
     "shell": {
       "all": false,
       "open": true,
-      "find": true
+      "find": true,
+      "sidecar": true
     }
+  },
+  "bundle": {
+    "targets": "all",
+    "externalBin": [
+      "../../local-agent/dist/fixmytech-local-agent.exe"
+    ]
   }
 }

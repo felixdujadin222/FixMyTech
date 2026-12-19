@@ -1,0 +1,44 @@
+{
+  "patterns": [
+    {
+      "id": "disk-controller-errors",
+      "title": "Disk Controller Errors",
+      "description": "Repeated disk controller errors in system log, possible failing drive or controller.",
+      "severity": "high",
+      "category": "events",
+      "condition": {
+        "windows_events.*.source": {"in": ["disk", "ntfs", "partmgr"]},
+        "windows_events.*.level": {"==": "error"}
+      },
+      "suggested_actions": ["check_disk_health", "run_chkdsk", "backup_data"],
+      "confidence": 0.8
+    },
+    {
+      "id": "service-crash-events",
+      "title": "Service Crash Events",
+      "description": "Critical system services crashing repeatedly.",
+      "severity": "high",
+      "category": "events",
+      "condition": {
+        "windows_events.*.source": {"in": ["Service Control Manager"]},
+        "windows_events.*.event_id": {"in": [7031, 7034, 7000]},
+        "windows_events.*.level": {"==": "error"}
+      },
+      "suggested_actions": ["restart_failed_services", "repair_system_files", "check_event_details"],
+      "confidence": 0.75
+    },
+    {
+      "id": "driver-failure-events",
+      "title": "Driver Failure Events",
+      "description": "Driver failures or load failures in system log.",
+      "severity": "medium",
+      "category": "events",
+      "condition": {
+        "windows_events.*.source": {"in": ["Microsoft-Windows-Kernel-PnP", "Microsoft-Windows-Kernel-Driver"]},
+        "windows_events.*.level": {"in": ["error", "warning"]}
+      },
+      "suggested_actions": ["update_drivers", "rollback_driver", "check_device_manager"],
+      "confidence": 0.7
+    }
+  ]
+}

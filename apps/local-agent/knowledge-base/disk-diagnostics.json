@@ -1,0 +1,41 @@
+{
+  "patterns": [
+    {
+      "id": "low-disk-space",
+      "title": "Low Disk Space",
+      "description": "Disk usage is above 90% on one or more partitions, risk of write failures.",
+      "severity": "high",
+      "category": "disk",
+      "condition": {
+        "disk.partitions.*.usage_percent": {">": 90}
+      },
+      "suggested_actions": ["clean_temp_files", "empty_recycle_bin", "uninstall_unused_programs", "move_files_to_external"],
+      "confidence": 0.9
+    },
+    {
+      "id": "critical-disk-space",
+      "title": "Critical Disk Space",
+      "description": "Disk usage above 98%, imminent write failures and system instability.",
+      "severity": "critical",
+      "category": "disk",
+      "condition": {
+        "disk.partitions.*.usage_percent": {">": 98}
+      },
+      "suggested_actions": ["emergency_clean_temp", "clean_windows_update_cache", "empty_recycle_bin"],
+      "confidence": 0.95
+    },
+    {
+      "id": "high-disk-io",
+      "title": "High Disk I/O Activity",
+      "description": "Excessive disk read/write activity, may indicate failing drive or runaway process.",
+      "severity": "medium",
+      "category": "disk",
+      "condition": {
+        "disk.io_counters.read_bytes": {">": 10737418240},
+        "disk.io_counters.write_bytes": {">": 10737418240}
+      },
+      "suggested_actions": ["check_disk_health", "identify_io_process", "defragment_disk"],
+      "confidence": 0.6
+    }
+  ]
+}

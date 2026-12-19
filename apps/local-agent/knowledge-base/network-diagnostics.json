@@ -1,0 +1,41 @@
+{
+  "patterns": [
+    {
+      "id": "dns-resolution-failure",
+      "title": "DNS Resolution Failure",
+      "description": "No DNS servers configured or DNS servers unreachable.",
+      "severity": "high",
+      "category": "network",
+      "condition": {
+        "network.dns_servers": {"==": []}
+      },
+      "suggested_actions": ["flush_dns_cache", "reset_network_adapter", "set_google_dns"],
+      "confidence": 0.9
+    },
+    {
+      "id": "no-default-gateway",
+      "title": "No Default Gateway",
+      "description": "Network adapter has no default gateway, no internet access.",
+      "severity": "high",
+      "category": "network",
+      "condition": {
+        "network.default_gateway": {"==": null}
+      },
+      "suggested_actions": ["reset_network_adapter", "renew_dhcp_lease", "check_router"],
+      "confidence": 0.85
+    },
+    {
+      "id": "high-network-errors",
+      "title": "High Network Error Rate",
+      "description": "High number of network interface errors, possible cable/hardware issue.",
+      "severity": "medium",
+      "category": "network",
+      "condition": {
+        "network.io_counters.*.errin": {">": 1000},
+        "network.io_counters.*.errout": {">": 1000}
+      },
+      "suggested_actions": ["check_network_cables", "update_network_driver", "reset_network_adapter"],
+      "confidence": 0.7
+    }
+  ]
+}

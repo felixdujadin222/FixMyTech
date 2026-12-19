@@ -1,0 +1,40 @@
+{
+  "patterns": [
+    {
+      "id": "high-cpu-usage",
+      "title": "High CPU Usage",
+      "description": "CPU usage is consistently above 80%, indicating potential performance issues or runaway processes.",
+      "severity": "high",
+      "category": "cpu",
+      "condition": {
+        "cpu.usage_percent": {">": 80}
+      },
+      "suggested_actions": ["restart_high_cpu_processes", "disable_startup_programs", "check_for_malware"],
+      "confidence": 0.9
+    },
+    {
+      "id": "critical-cpu-usage",
+      "title": "Critical CPU Usage",
+      "description": "CPU usage is above 95%, system may become unresponsive.",
+      "severity": "critical",
+      "category": "cpu",
+      "condition": {
+        "cpu.usage_percent": {">": 95}
+      },
+      "suggested_actions": ["emergency_process_kill", "restart_high_cpu_processes", "check_for_malware"],
+      "confidence": 0.95
+    },
+    {
+      "id": "high-interrupt-time",
+      "title": "High Interrupt/DPC Time",
+      "description": "Excessive time spent in interrupt handling or DPCs, often indicates driver issues.",
+      "severity": "medium",
+      "category": "cpu",
+      "condition": {
+        "cpu.times.interrupt": {">": 10000000000}
+      },
+      "suggested_actions": ["update_drivers", "check_hardware"],
+      "confidence": 0.7
+    }
+  ]
+}

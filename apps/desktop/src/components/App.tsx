@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
+import { agentClient, AiDiagnosis } from "../agent";
 
 interface Device {
   id: string;
@@ -108,68 +109,34 @@ const App: React.FC = () => {
     setApprovalPending(false);
 
     try {
-      // Step 1: Submit diagnostics
-      const diagnosticResponse = await fetch("http://localhost:3000/api/v1/diagnostics", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          description: userDescription,
-          system_info: {
-            cpu: { model: "Intel Core i7", cores: 8, utilization: 82, speed_mhz: 3200 },
-            ram: { total_gb: 16, available_gb: 2, utilization_percent: 87 },
-            disk: { total_gb: 512, available_gb: 45, utilization_percent: 91, file_system: "NTFS" },
-            network: { ip_address: "192.168.1.50", subnet_mask: "255.255.255.0", gateway: "192.168.1.1", dns_servers: ["8.8.8.8"], connectivity: "connected" }
-          }
-        })
+      const result = await agentClient.diagnose(userDescription, token);
+      setDiagnosticResults({ diagnostic_id: result.diagnostic_report_id, data: result });
+
+      const findings = result.findings || [];
+      const diagnosis: AiDiagnosis = {
+        summary: `Found ${findings.length} issue(s)`,
+        findings,
+        overall_severity: findings.length > 0 ? findings[0].severity : "low",
+      };
+      setAiDiagnosis(diagnosis);
+
+      const actions = findings.map((f: any) => ({
+        action_type: f.suggested_actions?.[0] || "unknown_action",
+        description: f.description,
+        reason: f.evidence && Object.values(f.evidence).join("; ") || "",
+        expected_result: "",
+        evidence: f.evidence,
+        risk_level: f.severity as "low" | "medium" | "high",
+        requires_approval: f.severity === "high" || f.severity === "critical",
+        requires_restart: false,
+        backup_required: false,
+        approval_token: ""
+      }));
+      setRepairPlan({
+        id: result.diagnostic_report_id,
+        actions,
       });
-
-      const diagnostics = await diagnosticResponse.json();
-      setDiagnosticResults(diagnostics);
-
-      // Step 2: Get AI analysis
-      const aiResponse = await fetch("http://localhost:3000/api/v1/ai/analyze", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          description: userDescription,
-          system_info: diagnostics.data
-        })
-      });
-
-      const analysis = await aiResponse.json();
-      setAiDiagnosis(analysis.data.diagnosis);
-
-      // Step 3: Create repair job
-      if (analysis.data.diagnosis && devices.length > 0) {
-        const repairResponse = await fetch("http://localhost:3000/api/v1/repairs", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            device_id: devices[0].id,
-            diagnostic_report_id: diagnostics.data.diagnostic_id
-          })
-        });
-        const repairData = await repairResponse.json();
-        if (repairData.success) {
-          setRepairPlan({
-            id: repairData.data.repair_job_id,
-            actions: [
-              { action_type: "clear_temp_files", description: "Clear temporary files to free up disk space", risk_level: "low", requires_approval: false },
-              { action_type: "restart_explorer", description: "Restart Windows Explorer to relieve memory pressure", risk_level: "low", requires_approval: true }
-            ]
-          });
-          setApprovalPending(true);
-        }
-      }
+      setApprovalPending(actions.length > 0);
     } catch (error) {
       console.error("Analysis failed:", error);
     }
@@ -178,18 +145,22 @@ const App: React.FC = () => {
   const handleApproveAction = async (actionIndex: number) => {
     if (!repairPlan || !token) return;
 
+    const action = repairPlan.actions[actionIndex];
+    if (!action) return;
+
     try {
-      await fetch(`http://localhost:3000/api/v1/repairs/${repairPlan.id}/approve`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({ action_index: actionIndex })
-      });
-      setApprovalPending(false);
+      const result = await agentClient.executeRepair(
+        action.action_type,
+        action.approval_token,
+        (params: any) => {
+          console.log("Repair progress:", params);
+        }
+      );
+      if (result.success) {
+        setApprovalPending(false);
+      }
     } catch (error) {
-      console.error("Approval failed:", error);
+      console.error("Execution failed:", error);
     }
   };
 

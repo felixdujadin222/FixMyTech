@@ -1,0 +1,40 @@
+{
+  "patterns": [
+    {
+      "id": "high-memory-usage",
+      "title": "High Memory Usage",
+      "description": "System memory usage is above 85%, may cause slowdowns and swapping.",
+      "severity": "high",
+      "category": "memory",
+      "condition": {
+        "memory.usage_percent": {">": 85}
+      },
+      "suggested_actions": ["clear_memory_cache", "restart_memory_hog_processes", "disable_startup_programs"],
+      "confidence": 0.85
+    },
+    {
+      "id": "critical-memory-usage",
+      "title": "Critical Memory Usage",
+      "description": "Memory usage above 95%, system likely swapping heavily and at risk of OOM.",
+      "severity": "critical",
+      "category": "memory",
+      "condition": {
+        "memory.usage_percent": {">": 95}
+      },
+      "suggested_actions": ["emergency_process_kill", "clear_memory_cache", "restart_memory_hog_processes"],
+      "confidence": 0.95
+    },
+    {
+      "id": "high-swap-usage",
+      "title": "High Swap Usage",
+      "description": "Swap usage is high, indicating insufficient physical memory for workload.",
+      "severity": "medium",
+      "category": "memory",
+      "condition": {
+        "memory.swap.usage_percent": {">": 50}
+      },
+      "suggested_actions": ["add_physical_memory", "reduce_running_applications", "clear_memory_cache"],
+      "confidence": 0.8
+    }
+  ]
+}
